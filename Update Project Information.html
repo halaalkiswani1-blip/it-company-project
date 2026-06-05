@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Project</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #dbeafe, #f8fafc);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            background: white;
+            padding: 40px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .info {
+            margin-top: 15px;
+            font-size: 14px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Update Project</h2>
+
+    <input type="number" id="projectId" placeholder="Project ID">
+    <input type="text" id="projectName" placeholder="Project Name">
+
+    <button onclick="updateProject()">Update</button>
+
+    <div class="info" id="info"></div>
+</div>
+
+<script>
+    // 🧠 بيانات قديمة (زي database وهمي)
+    let project = {
+        id: 1,
+        name: "Old Project Name"
+    };
+
+    // عرض البيانات القديمة أول ما الصفحة تفتح
+    window.onload = function () {
+        document.getElementById("projectId").value = project.id;
+        document.getElementById("projectName").value = project.name;
+    };
+
+    function updateProject() {
+        let newId = document.getElementById("projectId").value;
+        let newName = document.getElementById("projectName").value;
+
+        // تحديث البيانات (استبدال القديمة بالجديدة)
+        project.id = newId;
+        project.name = newName;
+
+        document.getElementById("info").innerText =
+            "Project updated successfully ✅ New Name: " + project.name;
+
+        console.log(project); // للتأكد
+    }
+</script>
+
+</body>
+</html>

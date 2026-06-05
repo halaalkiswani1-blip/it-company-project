@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Employee</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #dbeafe, #f8fafc);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #b91c1c;
+        }
+
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #dc2626;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Delete Employee</h2>
+
+    <input type="number" id="empId" placeholder="Enter Employee ID">
+    <button onclick="deleteEmployee()">Delete</button>
+</div>
+
+<h3>Employees List</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+    // بيانات وهمية (database)
+    let employees = JSON.parse(localStorage.getItem("employees")) || [
+        { id: 1, name: "Ali" },
+        { id: 2, name: "Sara" },
+        { id: 3, name: "Omar" }
+    ];
+
+    function loadTable() {
+        let table = document.getElementById("tableBody");
+        table.innerHTML = "";
+
+        employees.forEach(emp => {
+            table.innerHTML += `
+                <tr>
+                    <td>${emp.id}</td>
+                    <td>${emp.name}</td>
+                </tr>
+            `;
+        });
+
+        localStorage.setItem("employees", JSON.stringify(employees));
+    }
+
+    function deleteEmployee() {
+        let id = document.getElementById("empId").value;
+
+        if (id === "") {
+            alert("Please enter ID");
+            return;
+        }
+
+        employees = employees.filter(emp => emp.id != id);
+
+        localStorage.setItem("employees", JSON.stringify(employees));
+
+        loadTable();
+        document.getElementById("empId").value = "";
+    }
+
+    loadTable();
+</script>
+
+</body>
+</html>
